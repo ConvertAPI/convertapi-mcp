@@ -65,7 +65,7 @@ namespace CA.MCP.Core.Services
         /// <param name="tags">A list of tags used to filter the available converters. Only converters associated with all specified tags
         /// are returned. Cannot be null.</param>
         /// <returns>A task that represents the asynchronous operation. The task result contains a ConversionInfoResultList with
-        /// the matching converters, or an error message if the retrieval fails.</returns>
+        /// a short summary of each matching converter (no parameters), or an error message if the retrieval fails.</returns>
         public async Task<ConversionInfoResultList> GetConvertersByTags(List<string> tags)
         {
             try
@@ -75,7 +75,7 @@ namespace CA.MCP.Core.Services
                 {
                     var result = new ConversionInfoResultList
                     {
-                        Converter = openApiInfo,
+                        Converters = openApiInfo.Select(ConverterSummary.From).ToList(),
                         ErrorMessage = null
                     };
 
@@ -109,7 +109,7 @@ namespace CA.MCP.Core.Services
         /// <param name="terms">A list of search terms used to filter the available converters. Each term is matched against converter
         /// metadata. Cannot be null.</param>
         /// <returns>A task that represents the asynchronous operation. The task result contains a ConversionInfoResultList with
-        /// matching converter information if found; otherwise, an error message is provided.</returns>
+        /// a short summary of each matching converter (no parameters) if found; otherwise, an error message is provided.</returns>
         public async Task<ConversionInfoResultList> SearchConverters(List<string> terms)
         {
             try
@@ -119,7 +119,7 @@ namespace CA.MCP.Core.Services
                 {
                     var result = new ConversionInfoResultList
                     {
-                        Converter = openApiInfo,
+                        Converters = openApiInfo.Select(ConverterSummary.From).ToList(),
                         ErrorMessage = null
                     };
 
