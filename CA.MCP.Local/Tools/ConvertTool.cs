@@ -4,26 +4,24 @@ using ModelContextProtocol.Server;
 using System.ComponentModel;
 
 /// <summary>
-/// Provides methods for dynamic file format conversion using the ConvertAPI service. Supports OpenAPI-driven parameter
-/// validation and a wide range of conversion options.
+/// Provides methods for dynamic file format conversion using the ConvertAPI service, with a wide range of
+/// conversion options.
 /// </summary>
-/// <remarks>The <see cref="ConvertTool"/> class enables developers to perform file format conversions with
-/// extensive parameter validation based on the live OpenAPI specification. It supports various formats and parameters,
-/// including options such as page size, orientation, quality, and more. This class is designed to interact with the
-/// ConvertAPI service and validate parameters dynamically to ensure compatibility with the current API
-/// schema.</remarks>
+/// <remarks>The <see cref="ConvertTool"/> class enables developers to perform file format conversions. It supports
+/// various formats and parameters, including options such as page size, orientation, quality, and more. Parameters are
+/// passed to the ConvertAPI service as given; they are not validated locally.</remarks>
 [McpServerToolType]
 internal class ConvertTool
 {
 
-    [McpServerTool, Description(@"Dynamic ConvertAPI call with OpenAPI-driven parameter validation. 
+    [McpServerTool(Title = "Convert files", ReadOnly = false, Destructive = true), Description(@"Converts files with ConvertAPI and saves the results locally. Existing files with the same name in the output directory are overwritten.
 
 RECOMMENDED WORKFLOW:
-1. First, call 'GetConversionParameters' to discover supported parameters for your specific fromFormat->toFormat conversion
+1. First, call 'get_conversion_parameters' to discover supported parameters for your specific fromFormat->toFormat conversion
 2. Review the available parameters, their types, constraints, and descriptions
 3. Then call this 'convert' tool with your chosen parameters
 
-This tool supports all parameters from the live OpenAPI specification including PageSize, PageOrientation, File, StoreFile, Quality, etc. Parameters are validated against the current schema before conversions.
+This tool supports the parameters returned by get_conversion_parameters, including PageSize, PageOrientation, File, StoreFile, Quality, etc. Parameters are sent to ConvertAPI as given, without a local check, so use only names and values that get_conversion_parameters lists.
 
 REQUIRED PARAMETERS:
 - fromFormat: Source format (e.g., 'docx', 'xlsx', 'jpg')

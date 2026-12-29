@@ -25,7 +25,7 @@ namespace CA.MCP.Core.Tools
             _schemaService = schemaService;
         }
 
-        [McpServerTool, Description(@"Get all available parameters with their descriptions and constraints for a specific conversion.
+        [McpServerTool(Title = "Get conversion parameters", ReadOnly = true), Description(@"Get all available parameters with their descriptions and constraints for a specific conversion.
 
 CALL THIS FIRST before using the 'convert' tool to understand which parameters are supported and their requirements.
 
@@ -57,7 +57,7 @@ This helps you construct valid conversion requests with appropriate parameters."
             }
         }
 
-        [McpServerTool, Description(@"Lists the converters that have all of the specified tags.
+        [McpServerTool(Title = "List converters by tag", ReadOnly = true), Description(@"Lists the converters that have all of the specified tags.
 
 Returns a short entry per converter: fromFormat, toFormat, summary, description and the file extensions it accepts and returns. Parameters are not included: call 'get_conversion_parameters' with the chosen fromFormat and toFormat to get them.")]
         public async Task<ConversionInfoResultList> GetConvertersByTags(
@@ -74,7 +74,7 @@ Returns a short entry per converter: fromFormat, toFormat, summary, description 
             }
         }
 
-        [McpServerTool, Description(@"Searches for available converters that match the specified search terms.
+        [McpServerTool(Title = "Search converters", ReadOnly = true), Description(@"Searches for available converters that match the specified search terms.
 
 Returns a short entry per converter: fromFormat, toFormat, summary, description and the file extensions it accepts and returns. Parameters are not included: call 'get_conversion_parameters' with the chosen fromFormat and toFormat to get them.")]
         public async Task<ConversionInfoResultList> SearchConverters(

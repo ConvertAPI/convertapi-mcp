@@ -1,6 +1,6 @@
 {
   "name": "convertapi",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Convert and transform files (PDF, DOCX, images, and more) directly inside Claude using ConvertAPI.",
   "author": {
     "name": "ConvertAPI",
@@ -9,6 +9,7 @@
   },
   "homepage": "https://www.convertapi.com/",
   "repository": "https://github.com/ConvertAPI/convertapi-mcp",
+  "privacyPolicyUrl": "https://www.convertapi.com/privacy-policy",
   "license": "MIT",
   "keywords": ["files", "conversion", "pdf", "documents", "images", "mcp"],
   "mcpServers": "./.mcp.json"
