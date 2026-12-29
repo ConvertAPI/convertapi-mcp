@@ -2,12 +2,12 @@
 
 > Our hosted MCP server is available at https://mcp.convertapi.io - read more about it in the [Hosted MCP section below](#prefer-a-hosted-mcp-no-setup-required).
 
-A [Model Context Protocol (MCP)](https://modelcontextprotocol.io) server that provides AI assistants with powerful file format conversion capabilities through the [ConvertAPI](https://www.convertapi.com/) service. Convert documents, images, spreadsheets, presentations, and more between 200+ file formats with OpenAPI-driven parameter validation.
+A [Model Context Protocol (MCP)](https://modelcontextprotocol.io) server that provides AI assistants with powerful file format conversion capabilities through the [ConvertAPI](https://www.convertapi.com/) service. Convert documents, images, spreadsheets, presentations, and more between 200+ file formats, with parameter details taken from the ConvertAPI converter catalog.
 
 ## Features
 
 - 🔄 **Universal File Conversion** - Convert between 200+ file formats (PDF, DOCX, XLSX, JPG, PNG, HTML, and more)
-- ✅ **OpenAPI-Driven Validation** - Dynamic parameter validation against ConvertAPI's live OpenAPI specification
+- ✅ **Parameter Discovery** - Look up the types, allowed values and descriptions of the parameters each conversion supports
 - 🎯 **Comprehensive Parameters** - Supports all ConvertAPI parameters including PageSize, PageOrientation, Quality, StoreFile, etc.
 - 🤖 **AI-Ready** - Seamlessly integrates with Claude Desktop, Cline, and other MCP-compatible AI assistants
 - 📦 **Local** - Supports local file operations
@@ -148,6 +148,8 @@ If you need full control, private networking, or custom deployment, use the self
 
 ## Available Tools
 
+This section describes the local server in this repository. The Claude Code plugin and the Gemini extension connect to the hosted server instead, which cannot read or write files on your machine. Its `convert` tool may take different inputs; your client shows the exact parameters once you are connected.
+
 ### `search_converters`
 
 Finds converters whose metadata matches the search terms. Returns a short entry per converter (`fromFormat`, `toFormat`, summary, description and file extensions), without parameters.
@@ -172,7 +174,7 @@ Returns the parameters a conversion supports, with their types, allowed values a
 
 ### `convert`
 
-Converts local files between formats and saves the results on your machine.
+Converts local files between formats and saves the results on your machine. Existing files with the same name in the output directory are overwritten.
 
 **Parameters:**
 - `fromFormat` (required) - Source format (e.g., "docx", "xlsx", "jpg")
@@ -210,7 +212,7 @@ Depending on the conversion type, you can use parameters such as:
 - **Image Options**: `Quality`, `ImageWidth`, `ImageHeight`, `ScaleImage`, `ScaleProportions`
 - **General**: `StoreFile`, `FileName`, `Timeout`
 
-The server automatically validates parameters against ConvertAPI's OpenAPI specification before conversion.
+The local server passes parameters to ConvertAPI as given. Use `get_conversion_parameters` to see which names and values a conversion accepts.
 
 ## Claude Code Plugin
 
@@ -237,6 +239,10 @@ In Claude Code, run:
 
 Then open `/mcp`, choose `plugin:convertapi:convertapi` and sign in with your ConvertAPI account (OAuth).
 
+
+## Privacy
+
+Both the local and the hosted server send the files you convert to ConvertAPI, where the conversion happens. See the [ConvertAPI Privacy Policy](https://www.convertapi.com/privacy-policy) for how your data is handled.
 
 ## Contributing
 

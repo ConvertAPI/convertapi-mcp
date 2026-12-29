@@ -1,5 +1,6 @@
 {
   "name": "convertapi",
+  "description": "Official ConvertAPI plugins for file conversion and document processing.",
   "owner": {
     "name": "ConvertAPI",
     "email": "support@convertapi.com",
