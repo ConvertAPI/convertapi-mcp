@@ -1,11 +1,8 @@
 {
-  "servers": {
+  "mcpServers": {
     "convertapi": {
       "type": "http",
-      "url": "https://mcp.convertapi.io",
-      "oauth": {
-        "enabled": true
-      }
+      "url": "https://mcp.convertapi.io"
     }
   }
 }

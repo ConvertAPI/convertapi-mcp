@@ -23,33 +23,48 @@ A [Model Context Protocol (MCP)](https://modelcontextprotocol.io) server that pr
 
 1. Clone the repository:
 
-git clone https://github.com/ConvertAPI/convertapi-mcp cd ConvertAPI-MCP
+   ```bash
+   git clone https://github.com/ConvertAPI/convertapi-mcp
+   cd convertapi-mcp
+   ```
 
-2. Set your ConvertAPI API Token as an environment variable:
+2. Set your ConvertAPI API token as an environment variable:
 
-**Windows (PowerShell):**
-$env:CONVERTAPI_TOKEN = "your_api_token_here"
-$env:CONVERTAPI_BASE_URI = "https://v2.convertapi.com"
+   **Windows (PowerShell):**
 
-**Linux/macOS:**
-export CONVERTAPI_TOKEN="your_api_token_here"
-export CONVERTAPI_BASE_URI="https://v2.convertapi.com"
+   ```powershell
+   $env:CONVERTAPI_TOKEN = "your_api_token_here"
+   $env:CONVERTAPI_BASE_URI = "https://v2.convertapi.com"
+   ```
 
+   **Linux/macOS:**
+
+   ```bash
+   export CONVERTAPI_TOKEN="your_api_token_here"
+   export CONVERTAPI_BASE_URI="https://v2.convertapi.com"
+   ```
+
+   `CONVERTAPI_BASE_URI` is optional and defaults to `https://v2.convertapi.com`.
 
 3. Build the project:
-dotnet build
 
-`CONVERTAPI_BASE_URI` is optional and defaults to `https://v2.convertapi.com`. To get a single-file executable, publish for your platform, for example `dotnet publish CA.MCP.Local -r osx-arm64` (or `win-x64`, `linux-x64`).
+   ```bash
+   dotnet build
+   ```
+
+The server runs on your machine or infrastructure, but it still sends the files you convert to the ConvertAPI service at `CONVERTAPI_BASE_URI` (default `https://v2.convertapi.com`), where the conversion happens.
+
+To get a single-file executable, publish for your platform, for example `dotnet publish CA.MCP.Local -r osx-arm64` (or `win-x64`, `linux-x64`).
 
 ## Usage
 
-**Configuration:**
+Start the local server from the repository folder:
 
-Set the following in your application configuration:
+```bash
+dotnet run --project CA.MCP.Local
+```
 
-**Local Mode (with file download):**
-dotnet run --project "CA.MCP.Local"
-
+It talks MCP over stdin and stdout, so usually your MCP client starts it for you with the configuration below.
 
 ## Integration with AI Assistants
 
@@ -110,7 +125,7 @@ https://mcp.convertapi.io
 
 Point your MCP client at the hosted endpoint. It uses OAuth, so the first time you connect your client opens a browser window where you sign in with your ConvertAPI account. You don't need to copy a token.
 
-### Example
+### Example (Claude Code, `.mcp.json`)
 
 ```json
 {
@@ -129,7 +144,7 @@ If your client doesn't support OAuth, send your ConvertAPI API token in a header
 
 That’s it. Your AI agent can immediately start converting documents across 200+ formats using structured MCP tool calls.
 
-If you need full control, private networking, or custom deployment, continue with the self-hosted setup.
+If you need full control, private networking, or custom deployment, use the self-hosted setup above.
 
 ## Available Tools
 
@@ -186,7 +201,7 @@ In addition to a self-hosted MCP server, this repository provides a Claude Code 
 
 ### What it enables
 - Convert files between different formats directly from Claude
-- Automate document and image processing, extraxction, and transformations
+- Automate document and image processing, extraction, and transformations
 
 ### Example usage
 - "Convert this PDF to DOCX"
@@ -195,8 +210,15 @@ In addition to a self-hosted MCP server, this repository provides a Claude Code 
 - "Make this PDF print-ready with bleed and cropmarks"
 
 ### Setup
-- Install plugin in Claude Code
-- Authenticate via OAuth
+
+In Claude Code, run:
+
+```text
+/plugin marketplace add ConvertAPI/convertapi-mcp
+/plugin install convertapi@convertapi
+```
+
+Then open `/mcp`, choose `plugin:convertapi:convertapi` and sign in with your ConvertAPI account (OAuth).
 
 
 ## Contributing
