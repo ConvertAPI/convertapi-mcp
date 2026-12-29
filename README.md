@@ -16,7 +16,7 @@ A [Model Context Protocol (MCP)](https://modelcontextprotocol.io) server that pr
 
 ### Prerequisites
 
-- .NET 9.0 SDK or later
+- .NET 10 SDK or later
 - A ConvertAPI account and API Token ([Get one free](https://www.convertapi.com/a/authentication))
 
 ### Configuration
@@ -148,29 +148,46 @@ If you need full control, private networking, or custom deployment, use the self
 
 ## Available Tools
 
-### `Convert`
+### `search_converters`
 
-Dynamically converts files between formats with OpenAPI-driven parameter validation.
+Finds converters whose metadata matches the search terms.
+
+**Parameters:**
+- `terms` (required) - List of search terms, e.g. `["watermark", "pdf"]`
+
+### `get_converters_by_tags`
+
+Lists the converters that have all of the given tags.
+
+**Parameters:**
+- `tags` (required) - List of tags, e.g. `["pdf"]`
+
+### `get_conversion_parameters`
+
+Returns the parameters a conversion supports, with their types, allowed values and descriptions. Call it before `convert`.
+
+**Parameters:**
+- `fromFormat` (required) - Source format (e.g., "docx", "xlsx", "jpg")
+- `toFormat` (required) - Target format (e.g., "pdf", "png", "html")
+
+### `convert`
+
+Converts local files between formats and saves the results on your machine.
 
 **Parameters:**
 - `fromFormat` (required) - Source format (e.g., "docx", "xlsx", "jpg")
 - `toFormat` (required) - Target format (e.g., "pdf", "png", "html")
 - `parameters` (optional) - Conversion parameters as key-value pairs
-- `fileParameters` (optional) - Files to convert with parameter names
-- `outputDirectory` (optional) - Directory to save converted files (Local mode only)
+- `fileParameters` (optional) - Local files to convert, by parameter name, e.g. `{"File": "C:\\Documents\\report.docx"}`
+- `outputDirectory` (optional) - Directory to save converted files. Defaults to a `converted_output` folder next to the first input file
 
 **Example Usage in AI Assistant:**
 
 Convert this Word document to PDF:
-•	From: docx
-•	To: pdf
-•	File: C:\Documents\report.docx
-•	Parameters: PageSize=A4, PageOrientation=portrait
-
-
-### `Information`
-
-Provides information about ConvertAPI capabilities, supported formats, and usage guidelines.
+- From: docx
+- To: pdf
+- File: C:\Documents\report.docx
+- Parameters: PageSize=A4, PageOrientation=portrait
 
 ## Supported Conversions
 
@@ -237,7 +254,7 @@ This project is licensed under the MIT License - see the LICENSE file for detail
 
 ## Acknowledgments
 
-- Built with the [ModelContextProtocol.NET](https://github.com/modelcontextprotocol/servers) library
+- Built with the [MCP C# SDK](https://github.com/modelcontextprotocol/csharp-sdk)
 - Powered by [ConvertAPI](https://www.convertapi.com/)
 
 ## Support
