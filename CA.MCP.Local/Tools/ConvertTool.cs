@@ -32,7 +32,7 @@ REQUIRED PARAMETERS:
 EXAMPLE USAGE:
 First check: get_conversion_parameters(fromFormat='pdf', toFormat='jpg')
 Then convert: convert(fromFormat='pdf', toFormat='jpg', parameters={'PageRange':'1-3', 'ImageResolution':'300'})")]
-    public async Task<string[]> Convert(
+    public async Task<string> Convert(
                 [Description("From format (e.g., 'docx', 'xlsx', 'jpg')")] string fromFormat,
                 [Description("To format (e.g., 'pdf', 'png', 'html')")] string toFormat,
                 [Description("Conversion parameters")] Dictionary<string, string>? parameters = null,
@@ -42,9 +42,9 @@ Then convert: convert(fromFormat='pdf', toFormat='jpg', parameters={'PageRange':
         try
         {
             if (string.IsNullOrWhiteSpace(fromFormat))
-                return new[] { Helpers.BuildErrorResponse("fromFormat is required (e.g., 'docx', 'xlsx', 'jpg').", "INVALID_ARGUMENT") };
+                return Helpers.BuildErrorResponse("fromFormat is required (e.g., 'docx', 'xlsx', 'jpg').", "INVALID_ARGUMENT");
             if (string.IsNullOrWhiteSpace(toFormat))
-                return new[] { Helpers.BuildErrorResponse("toFormat is required (e.g., 'pdf', 'png', 'html').", "INVALID_ARGUMENT") };
+                return Helpers.BuildErrorResponse("toFormat is required (e.g., 'pdf', 'png', 'html').", "INVALID_ARGUMENT");
 
 
             // Determine output directory from first file parameter if not specified
@@ -63,23 +63,24 @@ Then convert: convert(fromFormat='pdf', toFormat='jpg', parameters={'PageRange':
 
             outputDirectory ??= Path.Combine(firstFileDir ?? Directory.GetCurrentDirectory(), "converted_output");
 
-            var apiSecret = Environment.GetEnvironmentVariable("CONVERTAPI_SECRET")
-                ?? throw new InvalidOperationException("ConvertAPI secret is not configured. Set CONVERTAPI_SECRET environment variable.");
+            var apiToken = Environment.GetEnvironmentVariable("CONVERTAPI_TOKEN")
+                ?? throw new InvalidOperationException("ConvertAPI API token is not configured. Set the CONVERTAPI_TOKEN environment variable.");
 
-            var convertService = new ConvertService(apiSecret);
-            var outputs = await convertService.ConvertAsync(
+            var convertService = new ConvertService(apiToken);
+            var result = await convertService.ConvertAsync(
                 fromFormat,
                 toFormat,
                 outputDirectory,
                 parameters,
                 fileParameters);
 
-            return outputs.Select(url => Helpers.BuildSuccessResponse(new[] { url.ToString() })).ToArray();
+            // ConvertAsync already returns the JSON response (saved file paths or an error), so pass it through as one text result
+            return result;
         }
         catch (Exception ex)
         {
             Console.Error.WriteLine($"Conversion failed: {ex.Message}");
-            return new[] { Helpers.BuildErrorResponse("Conversion operation failed", "OPERATION_FAILED", ex.Message) };
+            return Helpers.BuildErrorResponse("Conversion operation failed", "OPERATION_FAILED", ex.Message);
         }
     }
 }

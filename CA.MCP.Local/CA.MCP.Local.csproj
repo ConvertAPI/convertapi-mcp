@@ -2,12 +2,13 @@
 
   <PropertyGroup>
     <TargetFramework>net9.0</TargetFramework>
-    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
     <OutputType>Exe</OutputType>
+    <!-- Run on the newest installed .NET runtime when 9.0 is missing (the .NET 10 SDK has no 9.0 runtime) -->
+    <RollForward>Major</RollForward>
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
 
-    <!-- Set up the MCP server to be a single file executable -->
+    <!-- Set up the MCP server to be a single file executable (dotnet publish -r <rid>, for example win-x64, osx-arm64 or linux-x64) -->
     <PublishSingleFile>true</PublishSingleFile>
   </PropertyGroup>
 
