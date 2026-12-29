@@ -150,14 +150,14 @@ If you need full control, private networking, or custom deployment, use the self
 
 ### `search_converters`
 
-Finds converters whose metadata matches the search terms.
+Finds converters whose metadata matches the search terms. Returns a short entry per converter (`fromFormat`, `toFormat`, summary, description and file extensions), without parameters.
 
 **Parameters:**
 - `terms` (required) - List of search terms, e.g. `["watermark", "pdf"]`
 
 ### `get_converters_by_tags`
 
-Lists the converters that have all of the given tags.
+Lists the converters that have all of the given tags, in the same short form as `search_converters`.
 
 **Parameters:**
 - `tags` (required) - List of tags, e.g. `["pdf"]`

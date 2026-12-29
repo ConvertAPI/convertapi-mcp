@@ -57,7 +57,9 @@ This helps you construct valid conversion requests with appropriate parameters."
             }
         }
 
-        [McpServerTool, Description(@"Retrieves a list of available converters that match the specified tags.")]
+        [McpServerTool, Description(@"Lists the converters that have all of the specified tags.
+
+Returns a short entry per converter: fromFormat, toFormat, summary, description and the file extensions it accepts and returns. Parameters are not included: call 'get_conversion_parameters' with the chosen fromFormat and toFormat to get them.")]
         public async Task<ConversionInfoResultList> GetConvertersByTags(
             [Description("A list of tags used to filter the available converters. Only converters associated with all specified tags are returned. For example: [\"pdf\"]")] List<string> tags)
         {
@@ -72,7 +74,9 @@ This helps you construct valid conversion requests with appropriate parameters."
             }
         }
 
-        [McpServerTool, Description(@"Searches for available converters that match the specified search terms.")]
+        [McpServerTool, Description(@"Searches for available converters that match the specified search terms.
+
+Returns a short entry per converter: fromFormat, toFormat, summary, description and the file extensions it accepts and returns. Parameters are not included: call 'get_conversion_parameters' with the chosen fromFormat and toFormat to get them.")]
         public async Task<ConversionInfoResultList> SearchConverters(
             [Description("A list of search terms used to filter the available converters. Each term is matched against converter metadata. For example: [\"watermark\", \"pdf\"]")] List<string> terms)
         {
